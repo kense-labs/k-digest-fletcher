@@ -1,6 +1,6 @@
 package {
     name = "digest_fletcher"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0309 K 分组和校验 (数据格式与安全 / 摘要与校验)"
