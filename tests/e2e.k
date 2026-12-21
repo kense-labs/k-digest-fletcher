@@ -10,5 +10,9 @@ fn main() {
     assert(digest_fletcher::finish(st, sum) == 0 && st.used == 1);
     assert(digest_fletcher::fletcher_diagnostic(digest_fletcher::init(st, "unknown")) == "unsupported algorithm");
     assert(digest_fletcher::update(st, "de") == 0 && digest_fletcher::finish(st, sum) == 0 && sum == 0xf04fc729);
+    assert(digest_fletcher::block_sum("Fletcher-64LE", "abcdefgh", sum) == 0 && sum != 0);
+    assert(digest_fletcher::block_sum("Fletcher-64BE", "abcdefghi", sum) == 0 && sum != 0);
+    assert(digest_fletcher::block_sum("Fletcher-32BE", "abcde", sum) == 0 && sum != 0);
+    var st2 = digest_fletcher::State { .. }; assert(digest_fletcher::update(st2, "a") == 2 && digest_fletcher::finish(st2, sum) == 2);
     print("E2E OK");
 }
