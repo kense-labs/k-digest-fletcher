@@ -14,5 +14,11 @@ fn main() {
     assert(digest_fletcher::block_sum("Fletcher-64BE", "abcdefghi", sum) == 0 && sum != 0);
     assert(digest_fletcher::block_sum("Fletcher-32BE", "abcde", sum) == 0 && sum != 0);
     var st2 = digest_fletcher::State { .. }; assert(digest_fletcher::update(st2, "a") == 2 && digest_fletcher::finish(st2, sum) == 2);
+    assert(digest_fletcher::fletcher16("abcde") == 0xc8f0);
+    assert(digest_fletcher::fletcher32_le("abcde") == 0xf04fc729);
+    assert(digest_fletcher::fletcher32_be("abcde") != 0);
+    assert(digest_fletcher::fletcher64_le("abcdefgh") != 0);
+    digest_fletcher::reset(st);
+    assert(digest_fletcher::update(st, "abcde") == 0 && digest_fletcher::finish(st, sum) == 0 && sum == 0xf04fc729);
     print("E2E OK");
 }

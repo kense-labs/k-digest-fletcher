@@ -81,3 +81,32 @@ inline fn finish(st: const State&, out: u64&) -> i64 {
 inline fn block_sum(algorithm: const u8[:], data: const u8[:], out: u64&) -> i64 {
     var st = State { .. }; let rc = init(st, algorithm); if rc != 0 { return rc; } update(st, data); return finish(st, out);
 }
+inline fn reset(st: State&) { st.a = 0; st.b = 0; st.word = 0; st.used = 0; }
+inline fn fletcher16(data: const u8[:]) -> u16 {
+    var st = State { width: 1, little: false, modulus: 255, .. };
+    update(st, data);
+    var out: u64 = 0;
+    finish(st, out);
+    return out as! u16;
+}
+inline fn fletcher32_le(data: const u8[:]) -> u32 {
+    var st = State { width: 2, little: true, modulus: 65535, .. };
+    update(st, data);
+    var out: u64 = 0;
+    finish(st, out);
+    return out as! u32;
+}
+inline fn fletcher32_be(data: const u8[:]) -> u32 {
+    var st = State { width: 2, little: false, modulus: 65535, .. };
+    update(st, data);
+    var out: u64 = 0;
+    finish(st, out);
+    return out as! u32;
+}
+inline fn fletcher64_le(data: const u8[:]) -> u64 {
+    var st = State { width: 4, little: true, modulus: 0xffffffff, .. };
+    update(st, data);
+    var out: u64 = 0;
+    finish(st, out);
+    return out;
+}

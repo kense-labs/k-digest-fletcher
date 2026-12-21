@@ -3,8 +3,16 @@
 建议导入名为 `digest_fletcher`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-block_sum(input, options) -> Result
-fletcher_diagnostic(error) -> Diagnostic
+init(st: State&, algorithm: const u8[:]) -> i64
+reset(st: State&)
+update(st: State&, data: const u8[:]) -> i64
+finish(st: const State&, out: u64&) -> i64
+block_sum(algorithm: const u8[:], data: const u8[:], out: u64&) -> i64
+fletcher16(data: const u8[:]) -> u16
+fletcher32_le(data: const u8[:]) -> u32
+fletcher32_be(data: const u8[:]) -> u32
+fletcher64_le(data: const u8[:]) -> u64
+fletcher_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

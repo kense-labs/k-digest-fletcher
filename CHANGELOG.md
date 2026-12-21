@@ -2,6 +2,11 @@
 
 All notable changes to `k-digest-fletcher` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `reset`, `fletcher16`, `fletcher32_le`, `fletcher32_be`, and `fletcher64_le` helpers.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
